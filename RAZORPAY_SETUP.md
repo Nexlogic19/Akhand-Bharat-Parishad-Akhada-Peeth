@@ -15,7 +15,7 @@ Your NGO website now has Razorpay payment integration for accepting secure donat
 #### For Testing (Test Mode)
 1. Go to [API Keys](https://dashboard.razorpay.com/app/keys)
 2. Under "Test Mode", copy your **Key ID** (starts with `rzp_test_`)
-3. Replace `rzp_test_YourTestKeyHere` in `src/pages/Donate.tsx` (line 32)
+3. Replace `rzp_test_YourTestKeyHere` in `frontend/src/pages/Donate.tsx` (line 32)
 
 #### For Production (Live Mode)
 1. Complete KYC verification
@@ -24,7 +24,7 @@ Your NGO website now has Razorpay payment integration for accepting secure donat
 4. Replace the test key with your live key
 
 ### 3. Update the Code
-Open `src/pages/Donate.tsx` and find line 32:
+Open `frontend/src/pages/Donate.tsx` and find line 32:
 ```typescript
 key: 'rzp_test_YourTestKeyHere', // Replace this
 ```

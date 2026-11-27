@@ -2,9 +2,29 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 // Razorpay types
+interface RazorpaySuccessResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id?: string;
+  razorpay_signature?: string;
+}
+
+interface RazorpayErrorResponse {
+  error: {
+    code: string;
+    description: string;
+    source: string;
+    step: string;
+    reason: string;
+    metadata: Record<string, unknown>;
+  };
+}
+
 declare global {
   interface Window {
-    Razorpay: any;
+    Razorpay: new (options: Record<string, unknown>) => {
+      open: () => void;
+      on: (event: string, handler: (response: RazorpayErrorResponse) => void) => void;
+    };
   }
 }
 
@@ -50,7 +70,7 @@ const Donate = () => {
       name: 'Akhand Bharat Parishad',
       description: 'Gaushala Donation',
       image: '/logo/NGO\'s_logo.svg',
-      handler: function (response: any) {
+      handler: function (response: RazorpaySuccessResponse) {
         // Payment successful
         alert(`Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
         // Here you can send payment details to your backend
@@ -82,7 +102,7 @@ const Donate = () => {
 
     const rzp = new window.Razorpay(options);
     
-    rzp.on('payment.failed', function (response: any) {
+    rzp.on('payment.failed', function (response: RazorpayErrorResponse) {
       alert('Payment Failed: ' + response.error.description);
       setLoading(false);
     });
