@@ -59,9 +59,9 @@ const Gaushala = () => {
       {/* Hero Section */}
       <header ref={headerRef} className="relative h-[85vh] w-full overflow-hidden flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
-          <img 
+          <img
             src="/WhatsApp Image 2026-02-14 at 20.56.35.jpeg"
-            alt="Peaceful cows grazing in a sunny green pasture with warm light" 
+            alt="Peaceful cows grazing in a sunny green pasture with warm light"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-background-dark/40 to-transparent"></div>
@@ -80,14 +80,14 @@ const Gaushala = () => {
             Providing shelter, care, and love to sacred cows in a traditional setting that honors both animal welfare and spiritual practice.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
+            <Link
               to="/donate"
               className="px-8 py-4 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold text-lg transition-all shadow-xl shadow-primary/30 flex items-center justify-center gap-2"
             >
               <span className="material-icons">volunteer_activism</span>
               Support Our Cause
             </Link>
-            <Link 
+            <Link
               to="/contact"
               className="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2"
             >
@@ -104,8 +104,8 @@ const Gaushala = () => {
       {/* Philosophy Section */}
       <section className="py-24 bg-background-light relative overflow-hidden">
         {/* Subtle background pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
           style={{
             backgroundImage: 'radial-gradient(#ee8c2b 1px, transparent 1px)',
             backgroundSize: '32px 32px'
@@ -168,9 +168,9 @@ const Gaushala = () => {
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div className="w-full lg:w-1/2 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 aspect-[4/3] group">
-                <img 
+                <img
                   src="/WhatsApp Image 2026-02-14 at 20.56.19 (2).jpeg"
-                  alt="Close up of a cow eating fresh green organic grass" 
+                  alt="Close up of a cow eating fresh green organic grass"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
@@ -213,9 +213,9 @@ const Gaushala = () => {
           <div className="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20">
             <div className="w-full lg:w-1/2 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 aspect-[4/3] group">
-                <img 
+                <img
                   src="/WhatsApp Image 2026-02-14 at 21.07.34.jpeg"
-                  alt="Veterinarian checking a cow gently" 
+                  alt="Veterinarian checking a cow gently"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
@@ -274,9 +274,9 @@ const Gaushala = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[250px]">
             {/* Tall Item */}
             <div className="gallery-item row-span-2 group relative overflow-hidden rounded-xl cursor-pointer">
-              <img 
+              <img
                 src="/WhatsApp Image 2026-02-14 at 20.56.35.jpeg"
-                alt="Portrait of a brown cow with gentle eyes" 
+                alt="Portrait of a brown cow with gentle eyes"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
@@ -285,9 +285,9 @@ const Gaushala = () => {
             </div>
             {/* Wide Item */}
             <div className="gallery-item col-span-1 lg:col-span-2 group relative overflow-hidden rounded-xl cursor-pointer">
-              <img 
+              <img
                 src="/WhatsApp Image 2026-02-14 at 20.56.36.jpeg"
-                alt="Herd of cows grazing in a wide open field under blue sky" 
+                alt="Herd of cows grazing in a wide open field under blue sky"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
@@ -296,9 +296,9 @@ const Gaushala = () => {
             </div>
             {/* Standard Item */}
             <div className="gallery-item group relative overflow-hidden rounded-xl cursor-pointer">
-              <img 
+              <img
                 src="/WhatsApp Image 2026-02-14 at 20.56.36 (1).jpeg"
-                alt="Calf resting in the shade" 
+                alt="Calf resting in the shade"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
@@ -307,9 +307,9 @@ const Gaushala = () => {
             </div>
             {/* Standard Item */}
             <div className="gallery-item group relative overflow-hidden rounded-xl cursor-pointer">
-              <img 
+              <img
                 src="/WhatsApp Image 2026-02-14 at 21.07.35.jpeg"
-                alt="Volunteer feeding a cow by hand" 
+                alt="Volunteer feeding a cow by hand"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
@@ -318,9 +318,9 @@ const Gaushala = () => {
             </div>
             {/* Standard Item */}
             <div className="gallery-item group relative overflow-hidden rounded-xl cursor-pointer">
-              <img 
+              <img
                 src="/WhatsApp Image 2026-02-14 at 21.07.43.jpeg"
-                alt="Evening Aarti ceremony with lamps" 
+                alt="Evening Aarti ceremony with lamps"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
@@ -329,7 +329,7 @@ const Gaushala = () => {
             </div>
           </div>
           <div className="mt-12 text-center">
-            <Link 
+            <Link
               to="/gallery"
               className="inline-flex items-center gap-2 text-primary font-bold hover:text-primary-dark transition-colors border-b-2 border-primary pb-1"
             >
@@ -342,9 +342,9 @@ const Gaushala = () => {
       {/* Visit Us CTA Section */}
       <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
+          <img
             src="/WhatsApp Image 2026-02-14 at 21.07.48.jpeg"
-            alt="Soft focused background of a rural landscape at sunset" 
+            alt="Soft focused background of a rural landscape at sunset"
             className="w-full h-full object-cover filter blur-[2px] brightness-75"
           />
           <div className="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
@@ -373,15 +373,15 @@ const Gaushala = () => {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a 
-                href="https://maps.app.goo.gl/aUta7c5Q3MUd7Ld5A"
+              <a
+                href="https://www.google.com/maps/place/Sankat+Mochan+Hanuman+Dham+-+Double+Room/@27.5521698,77.6355972,17z/data=!4m22!1m11!3m10!1s0x3973720befbb9921:0x406242738cadbe3f!2sSankat+Mochan+Hanuman+Dham+-+Double+Room!5m2!4m1!1i2!8m2!3d27.5521698!4d77.6355972!16s%2Fg%2F11yz97prcl!17BQ0FF!3m9!1s0x3973720befbb9921:0x406242738cadbe3f!5m2!4m1!1i2!8m2!3d27.5521698!4d77.6355972!16s%2Fg%2F11yz97prcl!17BQ0FF?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold text-lg transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 Get Directions
               </a>
-              <Link 
+              <Link
                 to="/contact"
                 className="w-full sm:w-auto px-8 py-4 bg-white text-gray-900 border border-gray-200 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all"
               >

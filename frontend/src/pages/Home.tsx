@@ -66,21 +66,19 @@ const Home = () => {
       {/* Hero Section */}
       <header ref={heroRef} className="relative pt-20 overflow-hidden min-h-[90vh] flex items-center">
         <div className="absolute inset-0 z-0">
-          <img 
+          <img
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMAZacVEmWUbNEY17n3YGa8JRX1TNrSox-vJ_4nHHG5ruZZ9J5R4i6fohUAf5051Lcx9WxBHqpNT30BDxZ8WJPWZv8eEADDz2vFIPnCXHqQFk4QzwIipcOQizwt9C-am1j8IfDg6TC0LOp4OuBr1orBeUHYo-lB8XJ75xSzYxKGvl7Twa1zksaTvSwk-VGkE7NukCpRcuTK1CxAOCUZueO0P0BiLa-Hw9eQp81u7sla81uOC9CJGqBobCEOHPvwzuT3QmDW7YUNFCw"
-            alt="Peaceful cow in sunlight" 
+            alt="Peaceful cow in sunlight"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background-dark/80 via-background-dark/40 to-transparent"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-background-light via-transparent to-transparent h-32 bottom-0"></div>
         </div>
-        
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
           <div className="max-w-2xl">
-            <div className="hero-text inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 backdrop-blur-sm border border-primary/30 text-primary-dark mb-6">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span className="text-xs font-bold tracking-wider uppercase text-white">Dedicated to Service</span>
-            </div>
+
+
             <h1 className="hero-text text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-md">
               Serving Cattle with <span className="text-primary italic">Love</span>, Care & Dignity for Life
             </h1>
@@ -88,7 +86,7 @@ const Home = () => {
               Join Akhand Bharat Parishad Akhada Peeth in our sacred mission. We provide a sanctuary where every life is revered and protected.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link 
+              <Link
                 to="/donate"
                 className="hero-button inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-primary rounded-xl hover:bg-primary-dark shadow-xl hover:shadow-primary/40 hover:-translate-y-1"
               >
@@ -134,7 +132,7 @@ const Home = () => {
             </h2>
             <div className="w-20 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="feature-card group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-primary/30">
               <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
@@ -201,9 +199,9 @@ const Home = () => {
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div className="w-full lg:w-1/2 relative">
               <div className="absolute inset-0 bg-primary/20 rounded-2xl transform rotate-3 scale-100 z-0"></div>
-              <img 
+              <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwIRYdCH0JVNKGYUs0wddu57bJWn5p53AdYS1MIkTW1pn877NTbftepWIYXxYSDcx7SjfyynV4KDec3yLd-poEfk_p4yowgjrekNrPctjwvlMWLd52TfwRejhxPa3cI4DJuLo62wNvAVIPkvI1_apJMBUk07BkSpo2J2VeO0NMdy7zQsDM5rfFhCR1wLbUDunUJgc9vNbBMdTZPP2IKZkpLR2f__FJqqLgGOB2RDzbNNTn6at6kAo79dSYl3ZU4X6A1TxyAvxZc5gG"
-                alt="Spiritual leader at sanctuary" 
+                alt="Spiritual leader at sanctuary"
                 className="relative z-10 rounded-2xl shadow-xl w-full h-[400px] object-cover"
               />
               <div className="absolute -bottom-6 -right-6 z-20 bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary max-w-xs hidden md:block">
@@ -297,16 +295,6 @@ const Home = () => {
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full"
             />
-            <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-sm text-xs font-medium text-gray-600">
-              <a
-                className="hover:text-primary flex items-center gap-1"
-                href="https://maps.app.goo.gl/aUta7c5Q3MUd7Ld5A?g_st=aw"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View larger map <span className="material-icons text-xs">open_in_new</span>
-              </a>
-            </div>
           </div>
         </div>
       </section>

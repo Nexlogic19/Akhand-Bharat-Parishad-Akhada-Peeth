@@ -60,9 +60,9 @@ const About = () => {
       <header ref={headerRef} className="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden pt-20">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <img 
+          <img
             src="/WhatsApp Image 2026-02-14 at 20.56.36.jpeg"
-            alt="Peaceful Indian cows grazing in a sanctuary" 
+            alt="Peaceful Indian cows grazing in a sanctuary"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background-dark/60 via-background-dark/40 to-background-light"></div>
@@ -72,7 +72,7 @@ const About = () => {
             Established 1998
           </span>
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-sm">
-            Preserving Dharma,<br/><span className="text-primary">Serving Lives.</span>
+            Preserving Dharma,<br /><span className="text-primary">Serving Lives.</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-100 max-w-2xl mx-auto font-light leading-relaxed">
             We are dedicated to the sacred duty of protecting our indigenous cattle breeds and restoring the spiritual bond between humanity and nature.
@@ -88,8 +88,8 @@ const About = () => {
       {/* Mission & Vision Section */}
       <section className="py-24 relative overflow-hidden">
         {/* Background Pattern */}
-        <div 
-          className="absolute inset-0 pointer-events-none opacity-[0.03]" 
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.03]"
           style={{
             backgroundImage: "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cpath d=\"M30 0l30 30-30 30L0 30z\" fill=\"%23ee8c2b\" fillRule=\"evenodd\"/%3E%3C/svg%3E')",
             backgroundSize: '60px 60px'
@@ -104,7 +104,7 @@ const About = () => {
             {/* Mission Card */}
             <div className="content-section bg-white p-8 rounded-xl border border-gray-100 shadow-xl shadow-gray-200/50 hover:border-primary/50 transition-all duration-300 group">
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300 text-primary">
-                <span className="material-icons-outlined text-3xl">volunteer_activism</span>
+                <span className="material-icons text-3xl">volunteer_activism</span>
               </div>
               <h4 className="text-2xl font-bold mb-4 text-gray-900">Our Mission</h4>
               <p className="text-gray-600 leading-relaxed text-lg">
@@ -114,7 +114,7 @@ const About = () => {
             {/* Vision Card */}
             <div className="content-section bg-white p-8 rounded-xl border border-gray-100 shadow-xl shadow-gray-200/50 hover:border-primary/50 transition-all duration-300 group">
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300 text-primary">
-                <span className="material-icons-outlined text-3xl">visibility</span>
+                <span className="material-icons text-3xl">visibility</span>
               </div>
               <h4 className="text-2xl font-bold mb-4 text-gray-900">Our Vision</h4>
               <p className="text-gray-600 leading-relaxed text-lg">
@@ -135,9 +135,9 @@ const About = () => {
               <div className="w-full lg:w-1/3 flex justify-center lg:justify-start">
                 <div className="relative">
                   <div className="absolute inset-0 bg-primary/20 rounded-lg transform rotate-6 scale-95 translate-y-2"></div>
-                  <img 
+                  <img
                     src="/guruji.png"
-                    alt="Portrait of Shri Brahmanand Maharaj Ji" 
+                    alt="Portrait of Shri Brahmanand Maharaj Ji"
                     className="relative w-72 h-80 object-cover rounded-lg shadow-lg grayscale hover:grayscale-0 transition-all duration-500"
                   />
                 </div>
@@ -146,7 +146,7 @@ const About = () => {
                 <span className="text-primary font-bold tracking-widest uppercase text-sm mb-2 block">Our Guiding Light</span>
                 <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">श्री ब्रह्मानंद महाराज जी</h3>
                 <div className="relative">
-                  <span className="material-icons-outlined text-6xl text-primary/10 absolute -top-8 -left-6 transform -scale-x-100">format_quote</span>
+                  <span className="material-icons text-6xl text-primary/10 absolute -top-8 -left-6 transform -scale-x-100">format_quote</span>
                   <p className="text-xl md:text-2xl text-gray-700 italic font-light leading-relaxed mb-8 relative z-10">
                     "The cow is not merely an animal; she is a mother to the world. Serving her is the highest form of worship. When we protect the voiceless, we protect our own humanity and the Dharma that sustains the universe."
                   </p>
@@ -167,7 +167,7 @@ const About = () => {
           <div className="relative">
             {/* Vertical Line */}
             <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-primary/10 via-primary/50 to-primary/10"></div>
-            
+
             {/* Timeline Item 1 */}
             <div className="timeline-item relative flex items-center justify-between mb-16 w-full group">
               <div className="w-5/12 text-right pr-8">
@@ -255,14 +255,14 @@ const About = () => {
             Your contribution can save a life today. Join us in our mission to protect the sacred heritage of our land.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
+            <Link
               to="/donate"
               className="px-8 py-4 bg-primary text-white rounded-lg font-bold text-lg shadow-lg shadow-primary/40 hover:bg-primary/90 transition-all hover:-translate-y-1"
             >
               Donate Now
             </Link>
-            <Link 
-              to="/contact"
+            <Link
+              to="/volunteer/register"
               className="px-8 py-4 bg-white text-gray-900 border border-gray-200 rounded-lg font-bold text-lg hover:bg-gray-50 transition-all"
             >
               Become a Volunteer
