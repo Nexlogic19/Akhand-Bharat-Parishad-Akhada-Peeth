@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../config/api';
 import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,7 +22,7 @@ const Gallery = () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch('http://localhost:5000/api/gallery');
+        const res = await fetch(`${API_BASE_URL}/api/gallery`);
         const json = await res.json();
         if (res.ok && json.success && Array.isArray(json.data)) {
           if (isMounted) setImages(json.data);

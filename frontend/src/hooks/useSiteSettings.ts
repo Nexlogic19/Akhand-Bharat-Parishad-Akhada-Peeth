@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../config/api';
 import { useState, useEffect } from 'react';
 import type { SiteContactSettings } from '../types/admin';
 
@@ -20,7 +21,7 @@ export function useSiteSettings() {
     let isMounted = true;
     const fetchSettings = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/settings/public');
+        const res = await fetch(`${API_BASE_URL}/api/settings/public`);
         if (res.ok) {
           const json = await res.json();
           if (json.success && json.data && isMounted) {

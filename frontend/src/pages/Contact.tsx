@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../config/api';
 import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { useSiteSettings } from '../hooks/useSiteSettings';
@@ -26,7 +27,7 @@ const Contact = () => {
     setFeedback(null);
 
     try {
-      const res = await fetch('http://localhost:5000/api/email/contact', {
+      const res = await fetch(`${API_BASE_URL}/api/email/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

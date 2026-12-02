@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../../config/api';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/admin/AdminLayout';
@@ -54,7 +55,7 @@ const AdminSettings: React.FC = () => {
   const handleTestSmtp = async () => {
     setTestingSmtp(true);
     try {
-      const res = await fetch('http://localhost:5000/api/email/test', {
+      const res = await fetch(`${API_BASE_URL}/api/email/test`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
@@ -92,7 +93,7 @@ const AdminSettings: React.FC = () => {
 
         // Fetch settings from backend
         const token = getAuthToken();
-        const res = await fetch('http://localhost:5000/api/settings', {
+        const res = await fetch(`${API_BASE_URL}/api/settings`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -121,7 +122,7 @@ const AdminSettings: React.FC = () => {
         }
 
         // Fetch gallery storage stats for the Gallery Management widget
-        const galleryRes = await fetch('http://localhost:5000/api/gallery/admin/stats', {
+        const galleryRes = await fetch(`${API_BASE_URL}/api/gallery/admin/stats`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (galleryRes.ok) {
@@ -150,7 +151,7 @@ const AdminSettings: React.FC = () => {
 
     setEmailLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/settings/email', {
+      const res = await fetch(`${API_BASE_URL}/api/settings/email`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -201,7 +202,7 @@ const AdminSettings: React.FC = () => {
 
     setPasswordLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/settings/password', {
+      const res = await fetch(`${API_BASE_URL}/api/settings/password`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -237,7 +238,7 @@ const AdminSettings: React.FC = () => {
     setContactLoading(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/settings/contact', {
+      const res = await fetch(`${API_BASE_URL}/api/settings/contact`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

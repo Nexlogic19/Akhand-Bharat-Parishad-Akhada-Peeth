@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../config/api';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/products/ProductCard';
@@ -20,7 +21,7 @@ export const Products: React.FC = () => {
     let isMounted = true;
     const fetchLiveProducts = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/products');
+        const res = await fetch(`${API_BASE_URL}/api/products`);
         const data = await res.json();
         if (isMounted && res.ok && data.success && Array.isArray(data.data) && data.data.length > 0) {
           setProducts(data.data);

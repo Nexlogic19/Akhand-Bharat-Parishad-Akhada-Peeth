@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../config/api';
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -170,7 +171,7 @@ const VolunteerRegister: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const res = await fetch('http://localhost:5000/api/volunteers/apply', {
+      const res = await fetch(`${API_BASE_URL}/api/volunteers/apply`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

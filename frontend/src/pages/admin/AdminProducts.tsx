@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../../config/api';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import type { Product, ProductCategory } from '../../types/product';
@@ -65,7 +66,7 @@ export const AdminProducts: React.FC = () => {
     setLoading(true);
     try {
       const token = sessionStorage.getItem('admin_token');
-      const res = await fetch('http://localhost:5000/api/products/admin', {
+      const res = await fetch(`${API_BASE_URL}/api/products/admin`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -227,8 +228,8 @@ export const AdminProducts: React.FC = () => {
       }
 
       const url = editingProduct
-        ? `http://localhost:5000/api/products/admin/${editingProduct.id}`
-        : 'http://localhost:5000/api/products/admin';
+        ? `${API_BASE_URL}/api/products/admin/${editingProduct.id}`
+        : `${API_BASE_URL}/api/products/admin`;
 
       const method = editingProduct ? 'PUT' : 'POST';
 
@@ -268,7 +269,7 @@ export const AdminProducts: React.FC = () => {
       const payload = new FormData();
       payload.append('isPublished', String(newStatus));
 
-      const res = await fetch(`http://localhost:5000/api/products/admin/${product.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/products/admin/${product.id}`, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -299,7 +300,7 @@ export const AdminProducts: React.FC = () => {
       const payload = new FormData();
       payload.append('inStock', String(newStock));
 
-      const res = await fetch(`http://localhost:5000/api/products/admin/${product.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/products/admin/${product.id}`, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -328,7 +329,7 @@ export const AdminProducts: React.FC = () => {
     const token = sessionStorage.getItem('admin_token');
 
     try {
-      const res = await fetch(`http://localhost:5000/api/products/admin/${deletingProduct.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/products/admin/${deletingProduct.id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -661,7 +662,7 @@ export const AdminProducts: React.FC = () => {
                     type="text"
                     value={formData.hindiName}
                     onChange={(e) => setFormData({ ...formData, hindiName: e.target.value })}
-                    placeholder="e.g. शुद्ध देशी गौ घृत"
+                    placeholder="e.g. à¤¶à¥à¤¦à¥à¤§ à¤¦à¥‡à¤¶à¥€ à¤—à¥Œ à¤˜à¥ƒà¤¤"
                     className="w-full h-10 px-3.5 rounded-lg border border-stone-200 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#ee8c2b]/30 focus:border-[#ee8c2b]"
                   />
                 </div>

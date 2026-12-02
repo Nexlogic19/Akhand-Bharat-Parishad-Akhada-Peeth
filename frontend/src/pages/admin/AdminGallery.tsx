@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from '../../config/api';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/admin/AdminLayout';
@@ -71,7 +72,7 @@ const AdminGallery: React.FC = () => {
   const fetchGalleryData = async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/gallery/admin', {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin`, {
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
         },
@@ -191,7 +192,7 @@ const AdminGallery: React.FC = () => {
       });
       formData.append('metadata', JSON.stringify(metadata));
 
-      const res = await fetch('http://localhost:5000/api/gallery/admin', {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
@@ -251,7 +252,7 @@ const AdminGallery: React.FC = () => {
       const formData = new FormData();
       formData.append('image', file);
 
-      const res = await fetch(`http://localhost:5000/api/gallery/admin/${target.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin/${target.id}`, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
@@ -279,7 +280,7 @@ const AdminGallery: React.FC = () => {
 
   const handleTogglePublish = async (img: GalleryImageRecord) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/gallery/admin/${img.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin/${img.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -323,7 +324,7 @@ const AdminGallery: React.FC = () => {
 
     setSavingEdit(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/gallery/admin/${editingImage.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin/${editingImage.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -358,7 +359,7 @@ const AdminGallery: React.FC = () => {
     setDeletingId(target.id);
 
     try {
-      const res = await fetch(`http://localhost:5000/api/gallery/admin/${target.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin/${target.id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
@@ -384,7 +385,7 @@ const AdminGallery: React.FC = () => {
   const handleCleanupOrphans = async () => {
     setCleaningOrphans(true);
     try {
-      const res = await fetch('http://localhost:5000/api/gallery/admin/cleanup-orphans', {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/admin/cleanup-orphans`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
