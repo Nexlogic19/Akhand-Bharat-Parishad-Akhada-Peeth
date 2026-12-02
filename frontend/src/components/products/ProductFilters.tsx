@@ -120,7 +120,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => onCategoryChange(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   isSelected
                     ? 'bg-[#ee8c2b] text-white shadow-xs shadow-[#ee8c2b]/20 font-bold'
                     : 'bg-stone-100 text-[#4b5563] hover:bg-stone-200/80 hover:text-[#111827]'

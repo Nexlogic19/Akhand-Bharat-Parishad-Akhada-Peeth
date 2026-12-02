@@ -132,7 +132,7 @@ const Navbar = () => {
 
             <Link
               to="/donate"
-              className="group relative inline-flex items-center justify-center px-6 py-2.5 text-base font-bold text-white transition-all duration-200 bg-primary rounded-full hover:bg-primary-dark shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+              className="group relative inline-flex items-center justify-center px-6 py-2.5 text-base font-bold text-white transition-all duration-200 bg-primary rounded-xl hover:bg-primary-dark shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
             >
               <span>Donate Now</span>
               <span className="material-icons ml-2 text-sm group-hover:animate-pulse">

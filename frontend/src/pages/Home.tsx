@@ -67,12 +67,11 @@ const Home = () => {
       <header ref={heroRef} className="relative pt-20 overflow-hidden min-h-[90vh] flex items-center">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMAZacVEmWUbNEY17n3YGa8JRX1TNrSox-vJ_4nHHG5ruZZ9J5R4i6fohUAf5051Lcx9WxBHqpNT30BDxZ8WJPWZv8eEADDz2vFIPnCXHqQFk4QzwIipcOQizwt9C-am1j8IfDg6TC0LOp4OuBr1orBeUHYo-lB8XJ75xSzYxKGvl7Twa1zksaTvSwk-VGkE7NukCpRcuTK1CxAOCUZueO0P0BiLa-Hw9eQp81u7sla81uOC9CJGqBobCEOHPvwzuT3QmDW7YUNFCw"
-            alt="Peaceful cow in sunlight"
-            className="w-full h-full object-cover object-center"
+            src="/hero-cow.jpg"
+            alt="Gau Mata and calf at sanctuary"
+            className="w-full h-full object-cover object-[center_30%]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background-dark/80 via-background-dark/40 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-background-light via-transparent to-transparent h-32 bottom-0"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
@@ -200,7 +199,7 @@ const Home = () => {
             <div className="w-full lg:w-1/2 relative">
               <div className="absolute inset-0 bg-primary/20 rounded-2xl transform rotate-3 scale-100 z-0"></div>
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwIRYdCH0JVNKGYUs0wddu57bJWn5p53AdYS1MIkTW1pn877NTbftepWIYXxYSDcx7SjfyynV4KDec3yLd-poEfk_p4yowgjrekNrPctjwvlMWLd52TfwRejhxPa3cI4DJuLo62wNvAVIPkvI1_apJMBUk07BkSpo2J2VeO0NMdy7zQsDM5rfFhCR1wLbUDunUJgc9vNbBMdTZPP2IKZkpLR2f__FJqqLgGOB2RDzbNNTn6at6kAo79dSYl3ZU4X6A1TxyAvxZc5gG"
+                src="/WhatsApp Image 2026-02-14 at 20.56.36.jpeg"
                 alt="Spiritual leader at sanctuary"
                 className="relative z-10 rounded-2xl shadow-xl w-full h-[400px] object-cover"
               />
@@ -262,14 +261,14 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/donate"
-              className="inline-flex items-center justify-center px-12 py-5 text-xl font-bold text-white bg-primary rounded-full hover:bg-primary-dark shadow-xl hover:shadow-primary/30 transition-all transform hover:scale-105"
+              className="inline-flex items-center justify-center px-12 py-5 text-xl font-bold text-white bg-primary rounded-xl hover:bg-primary-dark shadow-xl hover:shadow-primary/30 transition-all transform hover:scale-105"
             >
               <span>Donate Now</span>
               <span className="material-icons ml-3 text-2xl">volunteer_activism</span>
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center px-12 py-5 text-xl font-bold text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-full hover:bg-gray-200 transition-all"
+              className="inline-flex items-center justify-center px-12 py-5 text-xl font-bold text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-xl hover:bg-gray-200 transition-all"
             >
               <span>Contact Us</span>
             </Link>

@@ -65,7 +65,7 @@ const About = () => {
             alt="Peaceful Indian cows grazing in a sanctuary"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background-dark/60 via-background-dark/40 to-background-light"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-background-dark/65 via-background-dark/50 to-background-dark/75"></div>
         </div>
         <div className="hero-content relative z-10 text-center px-4 max-w-4xl mx-auto mt-12">
           <span className="inline-block py-1 px-3 rounded-full bg-primary/20 backdrop-blur-sm border border-primary/30 text-white text-sm font-semibold tracking-wider mb-4 uppercase">

@@ -237,14 +237,6 @@ export const Cart: React.FC = () => {
                   </svg>
                   <span>Order via WhatsApp (8755561112)</span>
                 </a>
-
-                <Link
-                  to="/donate"
-                  className="w-full h-11 rounded-xl border border-[#ee8c2b] text-[#ee8c2b] hover:bg-[#ee8c2b] hover:text-white text-xs font-bold flex items-center justify-center gap-2 transition-all"
-                >
-                  <span className="material-icons text-sm">favorite</span>
-                  <span>Contribute Additional Gaushala Seva</span>
-                </Link>
               </div>
             </div>
           </div>
