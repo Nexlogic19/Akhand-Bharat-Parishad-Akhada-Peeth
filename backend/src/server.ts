@@ -7,6 +7,7 @@ import volunteerRoutes from './routes/volunteerRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
 import galleryRoutes from './routes/galleryRoutes.js';
+import donationRoutes from './routes/donationRoutes.js';
 
 dotenv.config();
 
@@ -30,6 +31,7 @@ app.use('/api/volunteers', volunteerRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/gallery', galleryRoutes);
+app.use('/api/donations', donationRoutes);
 
 // Health check endpoint
 app.get('/api/health', (_req, res) => {
