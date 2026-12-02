@@ -152,3 +152,42 @@ export interface GalleryStorageStats {
   maxFilesPerUpload: number;
   maxFileSizeBytes: number;
 }
+
+export type DonationPaymentMethod = 'direct_upi' | 'razorpay';
+export type DonationPaymentStatus = 'pending_verification' | 'verified' | 'rejected';
+
+export interface AdminDonationRecord {
+  id: string;
+  donorName: string;
+  donorEmail: string;
+  donorPhone: string;
+  amount: number;
+  purpose: string;
+  donationDate: string;
+  paymentMethod: DonationPaymentMethod;
+  paymentStatus: DonationPaymentStatus;
+  transactionId: string | null;
+  razorpayOrderId: string | null;
+  isManualEntry: boolean;
+  adminRemarks: string;
+  verifiedBy: string | null;
+  verifiedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DonationStatsSummary {
+  totalVerifiedAmount: number;
+  donationsToday: number;
+  donationsThisMonth: number;
+  donationsThisYear: number;
+  pendingVerificationCount: number;
+  verifiedCount: number;
+  rejectedCount: number;
+  directUpiCount: number;
+  razorpayCount: number;
+  directUpiAmount: number;
+  razorpayAmount: number;
+  monthlyDonations: MonthlyDonationData[];
+  paymentDistribution: PaymentDistributionData[];
+}
