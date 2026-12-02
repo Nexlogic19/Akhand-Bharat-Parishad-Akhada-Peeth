@@ -49,7 +49,7 @@ export const PaymentMethodsPieChart: React.FC<PaymentMethodsPieChartProps> = ({ 
           </h3>
         </div>
         <p className="text-xs text-[#4b5563] mt-0.5">
-          Distribution across UPI, Card, Cash, and Other methods
+          Verified distribution across Direct UPI &amp; Razorpay Card
         </p>
       </div>
 
@@ -66,7 +66,7 @@ export const PaymentMethodsPieChart: React.FC<PaymentMethodsPieChartProps> = ({ 
           </p>
         </div>
       ) : (
-        <div className="flex flex-col md:flex-row items-center justify-around gap-6 my-2">
+        <div className="flex flex-col items-center gap-5 my-2">
           {/* Donut Chart SVG */}
           <div className="relative w-[210px] h-[210px] flex-shrink-0 flex items-center justify-center select-none">
             <svg
@@ -165,12 +165,17 @@ export const PaymentMethodsPieChart: React.FC<PaymentMethodsPieChartProps> = ({ 
       )}
 
       {/* Footer */}
-      <div className="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between text-xs text-[#4b5563]">
+      <div className="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4b5563]">
         <span className="text-[11px]">
-          UPI remains the highest utilized channel (62%)
+          {(() => {
+            const top = [...data].sort((a, b) => b.amount - a.amount)[0];
+            return top && totalAmount > 0
+              ? `${top.method} leads with ${top.percentage}% of verified volume`
+              : 'Awaiting verified donations';
+          })()}
         </span>
         <span className="text-[11px] text-[#4b5563]/80">
-          Source: Razorpay & Cash Logs
+          Source: Direct UPI &amp; Razorpay
         </span>
       </div>
     </div>

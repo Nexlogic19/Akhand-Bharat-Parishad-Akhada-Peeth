@@ -1,22 +1,18 @@
 import React from 'react';
 import DonationsLineChart from './DonationsLineChart';
-import VolunteersBarChart from './VolunteersBarChart';
 import PaymentMethodsPieChart from './PaymentMethodsPieChart';
 import type {
   MonthlyDonationData,
-  MonthlyVolunteerData,
   PaymentDistributionData,
 } from '../../../types/admin';
 
 interface AnalyticsSectionProps {
   monthlyDonations: MonthlyDonationData[];
-  monthlyVolunteers: MonthlyVolunteerData[];
   paymentDistribution: PaymentDistributionData[];
 }
 
 export const AnalyticsSection: React.FC<AnalyticsSectionProps> = ({
   monthlyDonations,
-  monthlyVolunteers,
   paymentDistribution,
 }) => {
   return (
@@ -27,10 +23,10 @@ export const AnalyticsSection: React.FC<AnalyticsSectionProps> = ({
             id="analytics-section-heading"
             className="text-lg sm:text-xl font-bold text-[#111827] tracking-tight"
           >
-            Analytics & Insights
+            Analytics &amp; Insights
           </h2>
           <p className="text-xs text-[#4b5563]">
-            Performance indicators for donations, seva participation, and channel performance
+            Performance indicators for donations and payment channel distribution
           </p>
         </div>
       </div>
@@ -43,11 +39,6 @@ export const AnalyticsSection: React.FC<AnalyticsSectionProps> = ({
         <div className="xl:col-span-1">
           <PaymentMethodsPieChart data={paymentDistribution} />
         </div>
-      </div>
-
-      {/* Full Width Bar Chart for Volunteers */}
-      <div>
-        <VolunteersBarChart data={monthlyVolunteers} />
       </div>
     </section>
   );

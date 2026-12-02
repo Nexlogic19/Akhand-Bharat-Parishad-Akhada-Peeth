@@ -22,11 +22,13 @@ export const DonationsLineChart: React.FC<DonationsLineChartProps> = ({ data }) 
   const chartWidth = width - paddingLeft - paddingRight;
   const chartHeight = height - paddingTop - paddingBottom;
 
-  const maxVal = Math.max(...(data.map((d) => d.amount) || [0]), 100000);
-  // Round up max to a clean ceiling
-  const yCeiling = Math.ceil(maxVal / 100000) * 100000;
+  const rawMax = Math.max(...data.map((d) => d.amount), 0);
+  const step =
+    rawMax <= 1000 ? 1000 : rawMax <= 10000 ? 2000 : rawMax <= 100000 ? 25000 : 50000;
+  const yCeiling = Math.max(1000, Math.ceil(rawMax / step) * step);
 
-  const total12Months = data.reduce((acc, curr) => acc + curr.amount, 0);
+  const totalPeriod = data.reduce((acc, curr) => acc + curr.amount, 0);
+  const periodMonths = data.length || 6;
 
   // Compute point coordinates
   const points = data.map((item, index) => {
@@ -54,7 +56,7 @@ export const DonationsLineChart: React.FC<DonationsLineChartProps> = ({ data }) 
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#ee8c2b]" />
             <h3 className="text-base sm:text-lg font-bold text-[#111827]">
-              Donations Trend (Last 12 Months)
+              Donations Trend (Last {periodMonths} Months)
             </h3>
           </div>
           <p className="text-xs text-[#4b5563] mt-0.5">
@@ -65,10 +67,10 @@ export const DonationsLineChart: React.FC<DonationsLineChartProps> = ({ data }) 
         {!isEmpty && (
           <div className="text-left sm:text-right">
             <span className="text-[11px] font-semibold text-[#4b5563] uppercase tracking-wider block">
-              12-Month Total
+              {periodMonths}-Month Total
             </span>
             <span className="text-sm sm:text-base font-extrabold text-[#ee8c2b]">
-              {formatINR(total12Months)}
+              {formatINR(totalPeriod)}
             </span>
           </div>
         )}
@@ -106,7 +108,9 @@ export const DonationsLineChart: React.FC<DonationsLineChartProps> = ({ data }) 
                   ? '₹0'
                   : tickVal >= 100000
                   ? `₹${(tickVal / 100000).toFixed(1).replace('.0', '')}L`
-                  : `₹${(tickVal / 1000).toFixed(0)}k`;
+                  : tickVal >= 1000
+                  ? `₹${(tickVal / 1000).toFixed(1).replace('.0', '')}k`
+                  : `₹${Math.round(tickVal)}`;
 
               return (
                 <g key={i}>

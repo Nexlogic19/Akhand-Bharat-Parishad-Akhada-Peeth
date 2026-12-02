@@ -1,16 +1,19 @@
+import { API_BASE_URL } from '../../config/api';
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import SummaryCards from '../../components/admin/SummaryCards';
 import AnalyticsSection from '../../components/admin/charts/AnalyticsSection';
-import RecentActivitiesSection from '../../components/admin/RecentActivitiesSection';
+import MisReportSection, {
+  type WeeklyVolunteerStat,
+  type ServiceClassificationStat,
+} from '../../components/admin/MisReportSection';
 import type {
   SummaryMetrics,
   MonthlyDonationData,
-  MonthlyVolunteerData,
   PaymentDistributionData,
-  DonationRecord,
-  VolunteerRequest,
+  AdminDonationRecord,
 } from '../../types/admin';
+import type { Product } from '../../types/product';
 
 const initialMetrics: SummaryMetrics = {
   donationsToday: 0,
@@ -27,18 +30,22 @@ export const AdminDashboard: React.FC = () => {
 
   // States driven by real database data
   const [metrics, setMetrics] = useState<SummaryMetrics>(initialMetrics);
-  const [monthlyDonations] = useState<MonthlyDonationData[]>([]);
-  const [monthlyVolunteers, setMonthlyVolunteers] = useState<MonthlyVolunteerData[]>([]);
-  const [paymentDistribution] = useState<PaymentDistributionData[]>([]);
-  const [latestDonations] = useState<DonationRecord[]>([]);
-  const [volunteerRequests, setVolunteerRequests] = useState<VolunteerRequest[]>([]);
+  const [monthlyDonations, setMonthlyDonations] = useState<MonthlyDonationData[]>([]);
+  const [paymentDistribution, setPaymentDistribution] = useState<PaymentDistributionData[]>([]);
+
+  // MIS Report states
+  const [rawDonations, setRawDonations] = useState<AdminDonationRecord[]>([]);
+  const [weeklyVolunteers, setWeeklyVolunteers] = useState<WeeklyVolunteerStat[]>([]);
+  const [serviceClassification, setServiceClassification] = useState<ServiceClassificationStat[]>([]);
+  const [totalVolunteers, setTotalVolunteers] = useState<number>(0);
+  const [products, setProducts] = useState<Product[]>([]);
 
   const fetchLiveVolunteerData = async () => {
     try {
       const token = sessionStorage.getItem('admin_token');
       if (!token) return;
 
-      const res = await fetch('http://localhost:5000/api/volunteers/admin/stats', {
+      const res = await fetch(`${API_BASE_URL}/api/volunteers/admin/stats`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -46,63 +53,96 @@ export const AdminDashboard: React.FC = () => {
 
       const data = await res.json();
       if (res.ok && data.success && data.data) {
-        // Update live metrics for volunteers
         setMetrics((prev) => ({
           ...prev,
           pendingVolunteerRequests: data.data.pendingApplications ?? 0,
           volunteersStayingAtAshram: data.data.volunteersStayingAtAshram ?? 0,
         }));
 
-        // Update monthly volunteers bar chart with real database records
-        if (data.data.monthlyVolunteers) {
-          setMonthlyVolunteers(data.data.monthlyVolunteers);
+        if (Array.isArray(data.data.weeklyVolunteers)) {
+          setWeeklyVolunteers(data.data.weeklyVolunteers);
         }
-
-        // Map real latest applications from Supabase
-        const apps = data.data.latestApplications || [];
-        const mappedRequests: VolunteerRequest[] = apps.map((app: any) => {
-          const arrDate = new Date(app.expected_arrival_date);
-          const depDate = new Date(app.expected_departure_date);
-          const diffDays = Math.max(1, Math.ceil((depDate.getTime() - arrDate.getTime()) / (1000 * 60 * 60 * 24)));
-
-          let statusLabel: any = 'Pending';
-          if (app.status === 'approved') statusLabel = 'Approved';
-          else if (app.status === 'on_hold') statusLabel = 'Under Review';
-          else if (app.status === 'rejected') statusLabel = 'Rejected';
-          else if (app.status === 'checked_in') statusLabel = 'Checked In';
-          else if (app.status === 'checked_out') statusLabel = 'Completed';
-
-          return {
-            id: app.id,
-            volunteerName: app.full_name,
-            email: app.email,
-            phone: app.mobile_number,
-            requestDate: app.created_at ? new Date(app.created_at).toISOString().split('T')[0] : app.expected_arrival_date,
-            arrivalDate: app.expected_arrival_date,
-            durationDays: diffDays,
-            status: statusLabel,
-            sevaArea: app.preferred_seva === 'Other' && app.other_seva ? app.other_seva : app.preferred_seva,
-            city: app.city,
-            notes: app.additional_information || undefined,
-          };
-        });
-
-        setVolunteerRequests(mappedRequests);
+        if (Array.isArray(data.data.serviceClassification)) {
+          setServiceClassification(data.data.serviceClassification);
+        }
+        setTotalVolunteers(data.data.totalApplications ?? 0);
       }
     } catch (err) {
       console.warn('Could not load live volunteer dashboard metrics:', err);
     }
   };
 
+  const fetchLiveDonationData = async () => {
+    try {
+      const token = sessionStorage.getItem('admin_token');
+      if (!token) return;
+
+      const res = await fetch(`${API_BASE_URL}/api/donations/admin`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const json = await res.json();
+      if (res.ok && json.success && json.data) {
+        const { donations = [], stats } = json.data;
+        setRawDonations(donations);
+        if (stats) {
+          setMetrics((prev) => ({
+            ...prev,
+            donationsToday: stats.donationsToday ?? 0,
+            donationsThisMonth: stats.donationsThisMonth ?? 0,
+            donationsThisYear: stats.donationsThisYear ?? 0,
+            failedOrPendingPayments: stats.pendingVerificationCount ?? 0,
+          }));
+          if (Array.isArray(stats.monthlyDonations)) {
+            setMonthlyDonations(stats.monthlyDonations);
+          }
+          if (Array.isArray(stats.paymentDistribution)) {
+            setPaymentDistribution(stats.paymentDistribution);
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Could not load live donation dashboard metrics:', err);
+    }
+  };
+
+  const fetchLiveProductStock = async () => {
+    try {
+      const token = sessionStorage.getItem('admin_token');
+      if (!token) return;
+
+      const res = await fetch(`${API_BASE_URL}/api/products/admin`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const json = await res.json();
+      if (res.ok && json.success && Array.isArray(json.data)) {
+        setProducts(json.data);
+      }
+    } catch (err) {
+      console.warn('Could not load live product stock metrics:', err);
+    }
+  };
+
   useEffect(() => {
-    fetchLiveVolunteerData().finally(() => {
+    Promise.all([
+      fetchLiveVolunteerData(),
+      fetchLiveDonationData(),
+      fetchLiveProductStock(),
+    ]).finally(() => {
       setLoading(false);
     });
   }, []);
 
   const handleRefresh = async () => {
     setRefreshing(true);
-    await fetchLiveVolunteerData();
+    await Promise.all([
+      fetchLiveVolunteerData(),
+      fetchLiveDonationData(),
+      fetchLiveProductStock(),
+    ]);
     setTimeout(() => {
       setRefreshing(false);
     }, 400);
@@ -123,7 +163,7 @@ export const AdminDashboard: React.FC = () => {
               Peeth Administrative Control Center
             </h2>
             <p className="text-xs text-[#4b5563] mt-0.5">
-              Live tracking for donations, volunteer intake, and ashram operations.
+              Live MIS reports for donations, volunteer classification, and ashram stock/orders.
             </p>
           </div>
         </div>
@@ -159,17 +199,19 @@ export const AdminDashboard: React.FC = () => {
           {/* Section 1: Top Summary Cards */}
           <SummaryCards metrics={metrics} />
 
-          {/* Section 2: Middle Analytics and Charts */}
-          <AnalyticsSection
-            monthlyDonations={monthlyDonations}
-            monthlyVolunteers={monthlyVolunteers}
-            paymentDistribution={paymentDistribution}
+          {/* Section 2: Executive MIS Reports (Donations, Volunteers, Orders & Stock) */}
+          <MisReportSection
+            donations={rawDonations}
+            weeklyVolunteers={weeklyVolunteers}
+            serviceClassification={serviceClassification}
+            totalVolunteers={totalVolunteers}
+            products={products}
           />
 
-          {/* Section 3: Bottom Recent Activities (Without Upcoming Arrivals) */}
-          <RecentActivitiesSection
-            donations={latestDonations}
-            volunteerRequests={volunteerRequests}
+          {/* Section 3: Donation Analytics & Channel Share */}
+          <AnalyticsSection
+            monthlyDonations={monthlyDonations}
+            paymentDistribution={paymentDistribution}
           />
         </>
       )}

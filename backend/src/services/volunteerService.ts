@@ -467,7 +467,7 @@ export async function getVolunteerDashboardStats() {
       .limit(35),
     supabaseAdmin
       .from('volunteer_applications')
-      .select('created_at, status')
+      .select('created_at, status, preferred_seva, other_seva')
       .order('created_at', { ascending: true }),
   ]);
 
@@ -483,6 +483,24 @@ export async function getVolunteerDashboardStats() {
     monthlyCounts[label] = 0;
   }
 
+  // Compute weekly volunteers distribution for the last 6 weeks (7-day buckets)
+  const weeklyBuckets: Array<{ week: string; startMs: number; endMs: number; total: number; approved: number }> = [];
+  const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+  for (let w = 5; w >= 0; w--) {
+    const endMs = todayEnd - w * 7 * 24 * 60 * 60 * 1000;
+    const startMs = endMs - 7 * 24 * 60 * 60 * 1000 + 1;
+    const sDate = new Date(startMs);
+    const eDate = new Date(endMs);
+    const label = `${sDate.getDate()} ${monthNames[sDate.getMonth()]} - ${eDate.getDate()} ${monthNames[eDate.getMonth()]}`;
+    weeklyBuckets.push({ week: label, startMs, endMs, total: 0, approved: 0 });
+  }
+
+  // Compute service type classification
+  const serviceMap = new Map<
+    string,
+    { service: string; total: number; pending: number; approved: number; staying: number }
+  >();
+
   if (allAppsRes.data) {
     allAppsRes.data.forEach((app: any) => {
       const d = new Date(app.created_at);
@@ -490,6 +508,33 @@ export async function getVolunteerDashboardStats() {
       if (monthlyCounts[label] !== undefined) {
         monthlyCounts[label] += 1;
       }
+
+      const createdMs = d.getTime();
+      const bucket = weeklyBuckets.find((b) => createdMs >= b.startMs && createdMs <= b.endMs);
+      if (bucket) {
+        bucket.total += 1;
+        if (app.status === 'approved' || app.status === 'checked_in' || app.status === 'checked_out') {
+          bucket.approved += 1;
+        }
+      }
+
+      const serviceName =
+        app.preferred_seva === 'Other' && app.other_seva
+          ? String(app.other_seva).trim()
+          : String(app.preferred_seva || 'General Seva').trim();
+
+      const existing = serviceMap.get(serviceName) || {
+        service: serviceName,
+        total: 0,
+        pending: 0,
+        approved: 0,
+        staying: 0,
+      };
+      existing.total += 1;
+      if (app.status === 'pending') existing.pending += 1;
+      if (app.status === 'approved') existing.approved += 1;
+      if (app.status === 'checked_in') existing.staying += 1;
+      serviceMap.set(serviceName, existing);
     });
   }
 
@@ -497,6 +542,14 @@ export async function getVolunteerDashboardStats() {
     month,
     volunteers: count,
   }));
+
+  const weeklyVolunteers = weeklyBuckets.map(({ week, total, approved }) => ({
+    week,
+    total,
+    approved,
+  }));
+
+  const serviceClassification = Array.from(serviceMap.values()).sort((a, b) => b.total - a.total);
 
   return {
     totalApplications: totalRes.count || 0,
@@ -518,5 +571,7 @@ export async function getVolunteerDashboardStats() {
     })),
     latestApplications: latestRes.data || [],
     monthlyVolunteers,
+    weeklyVolunteers,
+    serviceClassification,
   };
 }
