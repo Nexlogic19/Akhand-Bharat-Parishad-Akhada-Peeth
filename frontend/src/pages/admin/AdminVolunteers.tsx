@@ -1,6 +1,16 @@
+import { API_BASE_URL } from '../../config/api';
 import React, { useState, useEffect, useCallback } from 'react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import StatusBadge from '../../components/admin/StatusBadge';
+import DownloadReportModal, {
+  DownloadReportButton,
+} from '../../components/admin/DownloadReportModal';
+import {
+  exportStyledExcelReport,
+  formatIstDateTime,
+  isDateWithinIstRange,
+  type ResolvedDateRange,
+} from '../../utils/excelExport';
 import type { VolunteerApplication, VolunteerStatus } from '../../types/admin';
 
 interface DashboardStats {
@@ -50,6 +60,7 @@ const AdminVolunteers: React.FC = () => {
 
   // Remarks state
   const [adminRemarks, setAdminRemarks] = useState<string>('');
+  const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const showNotification = (type: 'success' | 'error', message: string) => {
@@ -293,6 +304,93 @@ const AdminVolunteers: React.FC = () => {
     }
   };
 
+  const handleExportVolunteersExcel = async (range: ResolvedDateRange) => {
+    const params = new URLSearchParams({
+      page: '1',
+      limit: '1000',
+    });
+    if (statusFilter !== 'all') params.append('status', statusFilter);
+    if (sevaFilter !== 'all') params.append('seva', sevaFilter);
+    if (searchTerm.trim()) params.append('search', searchTerm.trim());
+
+    const res = await fetch(
+      `${API_BASE_URL}/api/volunteers/admin/applications?${params.toString()}`,
+      {
+        headers: {
+          Authorization: `Bearer ${getAuthToken()}`,
+        },
+      }
+    );
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(json.message || 'Failed to fetch volunteer records for export.');
+    }
+
+    const allRows: VolunteerApplication[] = json.data || [];
+    const matching = allRows.filter((v) => isDateWithinIstRange(v.created_at, range));
+
+    if (matching.length === 0) {
+      return { exportedCount: 0 };
+    }
+
+    await exportStyledExcelReport({
+      reportTitle: 'Volunteers Report',
+      sheetName: 'Volunteers Report',
+      fileName: `Volunteers_Report_${range.fileSuffix}.xlsx`,
+      periodLabel: range.label,
+      columns: [
+        { header: 'Volunteer ID', key: 'applicationId', type: 'text', minWidth: 16 },
+        { header: 'Volunteer Name', key: 'fullName', type: 'text', minWidth: 20 },
+        { header: 'Email Address', key: 'email', type: 'text', minWidth: 24 },
+        { header: 'Mobile Number', key: 'mobile', type: 'text', minWidth: 15 },
+        { header: 'Area of Service', key: 'sevaArea', type: 'text', minWidth: 22 },
+        { header: 'Application Date', key: 'applicationDate', type: 'text', minWidth: 20 },
+        { header: 'Expected Arrival Date', key: 'expectedArrival', type: 'text', minWidth: 18 },
+        { header: 'Expected Departure Date', key: 'expectedDeparture', type: 'text', minWidth: 18 },
+        { header: 'Actual Check-in Date', key: 'checkedInAt', type: 'text', minWidth: 20 },
+        { header: 'Actual Check-out Date', key: 'checkedOutAt', type: 'text', minWidth: 20 },
+        { header: 'Service Duration', key: 'duration', type: 'text', minWidth: 16 },
+        { header: 'Volunteer Status', key: 'status', type: 'text', minWidth: 16 },
+        { header: 'Admin Remarks', key: 'remarks', type: 'text', minWidth: 26 },
+      ],
+      rows: matching.map((v) => {
+        const arr = new Date(v.expected_arrival_date);
+        const dep = new Date(v.expected_departure_date);
+        const days =
+          !Number.isNaN(arr.getTime()) && !Number.isNaN(dep.getTime())
+            ? Math.max(1, Math.ceil((dep.getTime() - arr.getTime()) / (1000 * 60 * 60 * 24)))
+            : 1;
+        const sevaArea =
+          v.preferred_seva === 'Other' && v.other_seva ? v.other_seva : v.preferred_seva;
+
+        return {
+          applicationId: v.application_id || v.id,
+          fullName: v.full_name,
+          email: v.email,
+          mobile: v.mobile_number,
+          sevaArea,
+          applicationDate: formatIstDateTime(v.created_at),
+          expectedArrival: v.expected_arrival_date || '—',
+          expectedDeparture: v.expected_departure_date || '—',
+          checkedInAt: formatIstDateTime(v.checked_in_at),
+          checkedOutAt: formatIstDateTime(v.checked_out_at),
+          duration: `${days} day${days > 1 ? 's' : ''}`,
+          status: String(v.status).replace(/_/g, ' ').toUpperCase(),
+          remarks: v.admin_remarks || '—',
+        };
+      }),
+      summaryRows: [
+        {
+          label: `Total Volunteer Count: ${matching.length}`,
+          values: {},
+        },
+      ],
+    });
+
+    showNotification('success', `Downloaded Volunteers Report (${matching.length} records).`);
+    return { exportedCount: matching.length };
+  };
+
   return (
     <AdminLayout>
       {/* Toast Notification */}
@@ -345,6 +443,7 @@ const AdminVolunteers: React.FC = () => {
             </span>
             <span>Refresh Table</span>
           </button>
+          <DownloadReportButton onClick={() => setIsReportModalOpen(true)} />
         </div>
       </div>
 
@@ -964,6 +1063,14 @@ const AdminVolunteers: React.FC = () => {
           </div>
         </div>
       )}
+
+      <DownloadReportModal
+        isOpen={isReportModalOpen}
+        onClose={() => setIsReportModalOpen(false)}
+        title="Download Volunteers Report"
+        description="Export matching volunteer applications as a formatted Excel (.xlsx) file."
+        onExport={handleExportVolunteersExcel}
+      />
     </AdminLayout>
   );
 };

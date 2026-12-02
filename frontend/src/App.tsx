@@ -18,6 +18,8 @@ import AdminProducts from './pages/admin/AdminProducts';
 import AdminVolunteers from './pages/admin/AdminVolunteers';
 import AdminSettings from './pages/admin/AdminSettings';
 import AdminGallery from './pages/admin/AdminGallery';
+import AdminDonations from './pages/admin/AdminDonations';
+import AdminOrders from './pages/admin/AdminOrders';
 import ProtectedRoute from './components/admin/ProtectedRoute';
 import { CartProvider } from './context/CartContext';
 import './App.css';
@@ -94,6 +96,22 @@ function App() {
             element={
               <ProtectedRoute>
                 <AdminGallery />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/donations"
+            element={
+              <ProtectedRoute>
+                <AdminDonations />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/orders"
+            element={
+              <ProtectedRoute>
+                <AdminOrders />
               </ProtectedRoute>
             }
           />
