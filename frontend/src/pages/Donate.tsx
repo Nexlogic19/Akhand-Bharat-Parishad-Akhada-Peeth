@@ -3,32 +3,6 @@ import { gsap } from 'gsap';
 import QRCode from 'qrcode';
 import { API_BASE_URL } from '../config/api';
 
-interface RazorpaySuccessResponse {
-  razorpay_payment_id: string;
-  razorpay_order_id?: string;
-  razorpay_signature?: string;
-}
-
-interface RazorpayErrorResponse {
-  error: {
-    code: string;
-    description: string;
-    source: string;
-    step: string;
-    reason: string;
-    metadata: Record<string, unknown>;
-  };
-}
-
-declare global {
-  interface Window {
-    Razorpay: new (options: Record<string, unknown>) => {
-      open: () => void;
-      on: (event: string, handler: (response: RazorpayErrorResponse) => void) => void;
-    };
-  }
-}
-
 const NAME_REGEX = /^[A-Za-z\s]{2,100}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_REGEX = /^\d{10}$/;
@@ -345,7 +319,7 @@ const Donate = () => {
       };
 
       const rzp = new window.Razorpay(options);
-      rzp.on('payment.failed', (resp: RazorpayErrorResponse) => {
+      rzp.on('payment.failed', (resp: RazorpayFailureResponse) => {
         setBannerMessage({
           type: 'error',
           text: `Payment failed: ${resp.error?.description || 'Transaction declined.'}`,

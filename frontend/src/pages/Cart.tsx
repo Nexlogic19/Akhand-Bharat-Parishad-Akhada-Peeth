@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { formatINR } from '../data/mockProductsData';
+import CheckoutModal from '../components/checkout/CheckoutModal';
+import type { CartItem } from '../types/product';
 
 export const Cart: React.FC = () => {
   const { items, updateQuantity, removeFromCart, clearCart, totalItems, subtotal } = useCart();
+  const [checkoutItems, setCheckoutItems] = useState<CartItem[] | null>(null);
+  const [checkoutSubtotal, setCheckoutSubtotal] = useState(0);
 
   return (
     <div className="min-h-screen bg-[#f8f7f6] pt-24 pb-16 font-display">
@@ -205,18 +209,28 @@ export const Cart: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Scope Notice for Checkout */}
                 <div className="p-3.5 bg-orange-50/80 border border-[#ee8c2b]/30 rounded-xl text-xs text-[#374151] space-y-1">
                   <div className="flex items-center gap-1.5 font-bold text-[#ee8c2b]">
-                    <span className="material-icons text-base">info</span>
-                    <span>Upcoming Payment Integration</span>
+                    <span className="material-icons text-base">local_shipping</span>
+                    <span>Free delivery</span>
                   </div>
                   <p className="leading-relaxed text-[11px] text-[#4b5563]">
-                    Razorpay online payment and automated order dispatch will be enabled in the upcoming phase. For urgent ashram supplies and bulk dispatch, please reach our seva team directly.
+                    Delivery is currently complimentary. Choose Cash on Delivery, Direct UPI, or secure Razorpay card payment at checkout.
                   </p>
                 </div>
 
-                {/* Helpline CTA Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCheckoutItems(items);
+                    setCheckoutSubtotal(subtotal);
+                  }}
+                  className="w-full h-12 rounded-xl bg-[#ee8c2b] hover:bg-[#d97b1f] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
+                >
+                  <span className="material-icons text-base">lock</span>
+                  <span>Proceed to Checkout</span>
+                </button>
+
                 <a
                   href="tel:9536713444"
                   className="w-full h-12 rounded-xl bg-[#4a6741] hover:bg-[#3b5334] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
@@ -242,6 +256,14 @@ export const Cart: React.FC = () => {
           </div>
         )}
       </div>
+      {checkoutItems && (
+        <CheckoutModal
+          items={checkoutItems}
+          subtotal={checkoutSubtotal}
+          onClose={() => setCheckoutItems(null)}
+          onOrderPlaced={clearCart}
+        />
+      )}
     </div>
   );
 };
