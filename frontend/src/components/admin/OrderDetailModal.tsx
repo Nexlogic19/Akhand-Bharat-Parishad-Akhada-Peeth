@@ -54,12 +54,22 @@ interface OrderDetailModalProps {
   order: AdminOrder | null;
   onClose: () => void;
   onUpdateOrderStatus: (orderId: string, nextStatus: OrderStatus, note?: string) => void;
-  onUpdatePaymentStatus: (orderId: string, nextStatus: OrderPaymentStatus) => void;
+  onUpdatePaymentStatus: (orderId: string, nextStatus: OrderPaymentStatus) => Promise<boolean> | void;
   onUpdateRemarksAndDelivery: (
     orderId: string,
     remarks: string,
     deliveryInfo: AdminOrder['deliveryInfo']
   ) => void;
+}
+
+function formatOrderTimestamp(timestamp: string): string {
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return timestamp;
+  return date.toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
 }
 
 const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
@@ -137,7 +147,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
               </span>
             </div>
             <p className="text-xs text-stone-500 mt-0.5">
-              Placed on {order.orderDateTime}
+              Placed on {formatOrderTimestamp(order.orderDateTime)}
             </p>
           </div>
           <button
@@ -230,8 +240,11 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   value={selectedPaymentStatus}
                   onChange={(val) => {
                     const next = val as OrderPaymentStatus;
+                    const previous = selectedPaymentStatus;
                     setSelectedPaymentStatus(next);
-                    onUpdatePaymentStatus(order.id, next);
+                    void Promise.resolve(onUpdatePaymentStatus(order.id, next)).then((saved) => {
+                      if (saved === false) setSelectedPaymentStatus(previous);
+                    });
                   }}
                   className="w-36"
                   buttonClassName="py-1.5 font-bold"
@@ -330,7 +343,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   Estimated Delivery
                 </label>
                 <input
-                  type="text"
+                  type="date"
                   value={estimatedDelivery}
                   onChange={(e) => setEstimatedDelivery(e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs"
@@ -377,7 +390,9 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-bold text-stone-900">{entry.status}</span>
-                      <span className="text-[11px] text-stone-500">{entry.timestamp}</span>
+                      <span className="text-[11px] text-stone-500">
+                        {formatOrderTimestamp(entry.timestamp)}
+                      </span>
                     </div>
                     {entry.note && <p className="text-stone-600 mt-0.5">{entry.note}</p>}
                   </div>

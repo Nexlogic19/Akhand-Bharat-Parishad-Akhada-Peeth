@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import CustomSelect from '../../components/admin/CustomSelect';
 import DownloadReportModal, {
@@ -9,31 +9,33 @@ import {
   isDateWithinIstRange,
   type ResolvedDateRange,
 } from '../../utils/excelExport';
+import { API_BASE_URL } from '../../config/api';
 import OrderDetailModal, {
   ALL_ORDER_STATUSES,
   ALL_PAYMENT_STATUSES,
   getOrderStatusBadgeClass,
   getPaymentStatusBadgeClass,
 } from '../../components/admin/OrderDetailModal';
-import { mockOrders } from '../../data/mockOrdersData';
 import type {
   AdminOrder,
   OrderPaymentStatus,
   OrderStatus,
 } from '../../types/order';
 
-function formatNowTimestamp(): string {
-  const now = new Date();
-  const datePart = now.toISOString().slice(0, 10);
-  const timePart = now.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
+function formatOrderTimestamp(timestamp: string): string {
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return timestamp;
+  return date.toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short',
   });
-  return `${datePart} ${timePart}`;
 }
 
 const AdminOrders: React.FC = () => {
-  const [orders, setOrders] = useState<AdminOrder[]>(mockOrders);
+  const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
 
   // Quick Update Status modal state (from Action column)
@@ -57,6 +59,38 @@ const AdminOrders: React.FC = () => {
     setToast(msg);
     setTimeout(() => setToast(null), 4000);
   };
+
+  useEffect(() => {
+    let active = true;
+    const loadOrders = async () => {
+      try {
+        const token = sessionStorage.getItem('admin_token') || '';
+        const response = await fetch(`${API_BASE_URL}/api/orders/admin`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const result = (await response.json()) as {
+          success?: boolean;
+          message?: string;
+          data?: AdminOrder[];
+        };
+        if (!response.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error(result.message || 'Unable to load orders.');
+        }
+        if (active) setOrders(result.data);
+      } catch (error) {
+        if (active) {
+          setLoadError(error instanceof Error ? error.message : 'Unable to load orders.');
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+
+    void loadOrders();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Summary Statistics (4 statuses + Total + Revenue)
   const summary = useMemo(() => {
@@ -139,50 +173,66 @@ const AdminOrders: React.FC = () => {
     setSortOrder('newest');
   };
 
-  const handleUpdateOrderStatus = (orderId: string, nextStatus: OrderStatus, note?: string) => {
-    const timestamp = formatNowTimestamp();
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order;
-        return {
-          ...order,
-          orderStatus: nextStatus,
-          statusHistory: [
-            ...order.statusHistory,
-            {
-              status: nextStatus,
-              timestamp,
-              note: note || `Status updated to ${nextStatus}`,
-            },
-          ],
-        };
-      })
-    );
-    showToast(`Order status updated to "${nextStatus}".`);
+  const saveOrderChanges = async (
+    orderId: string,
+    changes: Record<string, unknown>,
+    successMessage: string
+  ): Promise<boolean> => {
+    try {
+      const token = sessionStorage.getItem('admin_token') || '';
+      const response = await fetch(`${API_BASE_URL}/api/orders/admin/${encodeURIComponent(orderId)}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(changes),
+      });
+      const result = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+        data?: AdminOrder;
+      };
+      if (!response.ok || !result.success || !result.data) {
+        throw new Error(result.message || 'Unable to save order changes.');
+      }
+      const updatedOrder = result.data;
+      setOrders((previous) =>
+        previous.map((order) => (order.id === orderId ? updatedOrder : order))
+      );
+      showToast(successMessage);
+      return true;
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Unable to save order changes.');
+      return false;
+    }
   };
 
-  const handleUpdatePaymentStatus = (orderId: string, nextStatus: OrderPaymentStatus) => {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === orderId ? { ...order, paymentStatus: nextStatus } : order
-      )
+  const handleUpdateOrderStatus = (orderId: string, nextStatus: OrderStatus, note?: string) => {
+    void saveOrderChanges(
+      orderId,
+      { orderStatus: nextStatus, statusNote: note },
+      `Order status updated to "${nextStatus}".`
     );
-    showToast(`Payment status updated to "${nextStatus}".`);
   };
+
+  const handleUpdatePaymentStatus = (orderId: string, nextStatus: OrderPaymentStatus) =>
+    saveOrderChanges(
+      orderId,
+      { paymentStatus: nextStatus },
+      `Payment status updated to "${nextStatus}".`
+    );
 
   const handleUpdateRemarksAndDelivery = (
     orderId: string,
     remarks: string,
     deliveryInfo: AdminOrder['deliveryInfo']
   ) => {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === orderId
-          ? { ...order, adminRemarks: remarks, deliveryInfo }
-          : order
-      )
+    void saveOrderChanges(
+      orderId,
+      { adminRemarks: remarks, deliveryInfo },
+      'Delivery information and admin remarks saved.'
     );
-    showToast('Delivery information and admin remarks saved.');
   };
 
   const openUpdateStatusModal = (order: AdminOrder) => {
@@ -277,7 +327,7 @@ const AdminOrders: React.FC = () => {
           paymentMethod: o.paymentMethod,
           paymentStatus: o.paymentStatus,
           transactionId: o.transactionId,
-          orderDateTime: o.orderDateTime,
+          orderDateTime: formatOrderTimestamp(o.orderDateTime),
           orderStatus: o.orderStatus,
           adminRemarks: o.adminRemarks || '—',
         };
@@ -322,7 +372,7 @@ const AdminOrders: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
             <span className="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-              Demo Mode (Frontend State)
+              Live Orders · Supabase
             </span>
             <DownloadReportButton onClick={() => setIsReportModalOpen(true)} />
           </div>
@@ -470,7 +520,20 @@ const AdminOrders: React.FC = () => {
 
         {/* 3. Order Management Table */}
         <div className="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
-          {filteredOrders.length === 0 ? (
+          {isLoading ? (
+            <div className="py-16 text-center text-stone-500 text-sm">Loading orders…</div>
+          ) : loadError ? (
+            <div className="py-16 text-center text-red-700 text-sm">
+              <p>{loadError}</p>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="mt-3 rounded-lg bg-stone-100 px-4 py-2 font-bold text-stone-700 hover:bg-stone-200"
+              >
+                Reload page
+              </button>
+            </div>
+          ) : filteredOrders.length === 0 ? (
             <div className="py-16 text-center text-stone-500 text-sm">
               No orders match your current search or filter criteria.
             </div>
@@ -555,7 +618,7 @@ const AdminOrders: React.FC = () => {
                           </span>
                         </td>
                         <td className="px-4 py-3.5 text-stone-600 whitespace-nowrap">
-                          {order.orderDateTime}
+                          {formatOrderTimestamp(order.orderDateTime)}
                         </td>
                         <td className="px-4 py-3.5">
                           <span
