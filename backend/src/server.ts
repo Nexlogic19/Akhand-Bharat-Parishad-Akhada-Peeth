@@ -13,12 +13,15 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:5173';
+const CORS_ORIGINS = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
 // Middlewares
 app.use(
     cors({
-        origin: true, // Allow any local development origin (localhost, 127.0.0.1 on any port)
+        origin: CORS_ORIGINS,
         credentials: true,
     })
 );

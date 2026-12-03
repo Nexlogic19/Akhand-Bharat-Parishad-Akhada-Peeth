@@ -76,7 +76,7 @@ const AdminVolunteers: React.FC = () => {
   const fetchStats = useCallback(async () => {
     setStatsLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/volunteers/admin/stats', {
+      const res = await fetch(`${API_BASE_URL}/api/volunteers/admin/stats`, {
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
         },
@@ -111,7 +111,7 @@ const AdminVolunteers: React.FC = () => {
       if (sevaFilter !== 'all') params.append('seva', sevaFilter);
       if (searchTerm.trim()) params.append('search', searchTerm.trim());
 
-      const res = await fetch(`http://localhost:5000/api/volunteers/admin/applications?${params.toString()}`, {
+      const res = await fetch(`${API_BASE_URL}/api/volunteers/admin/applications?${params.toString()}`, {
         headers: {
           Authorization: `Bearer ${getAuthToken()}`,
         },
@@ -225,15 +225,15 @@ const AdminVolunteers: React.FC = () => {
       let payload: Record<string, any> = {};
 
       if (type === 'check_in') {
-        endpoint = `http://localhost:5000/api/volunteers/admin/applications/${targetApp.id}/check-in`;
+        endpoint = `${API_BASE_URL}/api/volunteers/admin/applications/${targetApp.id}/check-in`;
         method = 'POST';
         payload = { remarks: adminRemarks };
       } else if (type === 'check_out') {
-        endpoint = `http://localhost:5000/api/volunteers/admin/applications/${targetApp.id}/check-out`;
+        endpoint = `${API_BASE_URL}/api/volunteers/admin/applications/${targetApp.id}/check-out`;
         method = 'POST';
         payload = { remarks: adminRemarks };
       } else {
-        endpoint = `http://localhost:5000/api/volunteers/admin/applications/${targetApp.id}/status`;
+        endpoint = `${API_BASE_URL}/api/volunteers/admin/applications/${targetApp.id}/status`;
         method = 'PATCH';
         let newStatus: VolunteerStatus = 'pending';
         if (type === 'approve') newStatus = 'approved';
@@ -281,7 +281,7 @@ const AdminVolunteers: React.FC = () => {
     if (!selectedApp) return;
     setActionLoading(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/volunteers/admin/applications/${selectedApp.id}/remarks`, {
+      const res = await fetch(`${API_BASE_URL}/api/volunteers/admin/applications/${selectedApp.id}/remarks`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
